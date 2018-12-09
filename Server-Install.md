@@ -28,4 +28,20 @@ The first goal is to get the server to a state where it won't be compromised, be
 
 #### 1b. Set up etckeeper
 
+1. Install etckeeper
+
+       apt install etckeeper
+
+1. Edit the configuration file to use Git for tracking changes and to avoid daily commits.
+
+       vim /etc/etckeeper/etckeeper.conf
+
+1. The important options are shown below.
+
+       VCS="git"
+       GIT_COMMIT_OPTIONS=""
+       AVOID_DAILY_AUTOCOMMITS=1
+       HIGHLEVEL_PACKAGE_MANAGER=apt
+       LOWLEVEL_PACKAGE_MANAGER=dpkg
+
 #### 1c. Set up iptables
