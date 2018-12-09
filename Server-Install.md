@@ -133,3 +133,7 @@ The first goal is to get the server to a state where it won't be compromised, be
 1. Test that the auto upgrade is correctly configured.
 
        unattended-upgrades --dry-run --debug
+
+1. After a few days you can check whether this is working correctly in the log file.
+
+       /var/log/unattended-upgrades/unattended-upgrades.log
