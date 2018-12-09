@@ -137,3 +137,32 @@ The first goal is to get the server to a state where it won't be compromised, be
 1. After a few days you can check whether this is working correctly in the log file.
 
        /var/log/unattended-upgrades/unattended-upgrades.log
+
+#### 1f. Add user to sudoers
+
+TBD
+
+### 2. User Setup
+
+Now it is time to get the non-root user set up correctly. Close the current connection as 
+
+#### 2a. Clone in dot files
+
+1. Clone the dotfiles repo.
+
+       git clone https://github.com/Cartroo/dotfiles.git
+
+1. Migrate files out of it.
+
+       cd dotfiles
+       ./migrate.py
+
+1. Remove the repository that's no longer needed.
+
+       cd ..
+       rm -rf dotfiles
+
+1. Update the current shell and confirm that `dotgit` alias works.
+
+       source .bashrc
+       dotgit status
