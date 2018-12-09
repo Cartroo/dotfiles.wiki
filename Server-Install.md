@@ -8,9 +8,9 @@ Step by step operation to take a VPS or dedicated host from a clean install of U
   * It was written based on commissioning an Ubuntu 16.04.3 LTS server, but most or all of it should apply equally to other releases.
 * It assumes that a synchronised copy of the previous server contents are available at `backupsy.andy-pearce.com`.
 
-## Installation Steps
+## Essential Installation Steps
 
-Note that commands to be run as root unless otherwise specified.
+These steps must be executed prior to any other data installs. Note that commands to be run as root unless otherwise specified.
 
 ### 1. Security Setup
 
@@ -85,3 +85,13 @@ The first goal is to get the server to a state where it won't be compromised, be
 
        atq
        atrm 1
+
+#### 1d. Create user
+
+1. Generate a random XKCD-style password.
+
+1. Enter a secure note in [LastPass](https://lastpass.com) with title `andy@X.X.X.X` (using the IP address of the new server for now) and store the new password there.
+
+1. Create user `andy`.
+
+       adduser Andy
