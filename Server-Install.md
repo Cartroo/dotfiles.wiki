@@ -44,4 +44,36 @@ The first goal is to get the server to a state where it won't be compromised, be
        HIGHLEVEL_PACKAGE_MANAGER=apt
        LOWLEVEL_PACKAGE_MANAGER=dpkg
 
+1. Commit any changes that you've made.
+
+       etckeeper commit
+
 #### 1c. Set up iptables
+
+1. *(Optional)* You may wish to set up an iptables safety net with the following commands.
+
+       at now + 30 minutes
+       at> iptables -F
+       at> iptables -P INPUT ACCEPT
+       at> iptables -P FORWARD ACCEPT
+       at> iptables -P OUTPUT ACCEPT
+       at> ^D
+
+1. Drop forwarded traffic.
+
+       iptables -P FORWARD DROP
+
+1. Allow incoming traffic on established connections as well as SSH, HTTP and HTTPS and drop everything else.
+
+       iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+       iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+       iptables -A INPUT -p tcp --dport 80 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+       iptables -A INPUT -p tcp --dport 443 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+       iptables -P INPUT DROP
+
+1. Test that incoming SSH connections have not been prevented by opening a new connection in another window.
+
+1. *(Optional)* If you installed a safety net earlier, make sure you remove it again before it triggers.
+
+       atq
+       atrm 1
