@@ -10,7 +10,7 @@ Step by step operation to take a VPS or dedicated host from a clean install of U
 
 ## Installation Steps
 
-Note that commands prefixed with `#` should be executed in a root shell and commands prefixed with `$` are executed in a standard shell, typically as user `andy`.
+Note that command blocks are prefixed with the username as which they should be run in brackets.
 
 ### 1. Security Setup
 
@@ -24,7 +24,7 @@ The first goal is to get the server to a state where it won't be compromised, be
 
 1. Set the password of the root user.
 
-    # passwd
+    (root) passwd
 
 #### 1b. Set up etckeeper
 
