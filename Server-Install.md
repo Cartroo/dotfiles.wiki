@@ -28,9 +28,13 @@ The first goal is to get the server to a state where it won't be compromised, be
 
 #### 1b. Set up etckeeper
 
-1. Install etckeeper
+1. Install etckeeper.
 
        apt install etckeeper
+
+1. Explicitly save the author name and email address to prevent the annoying nag message on every commit (the defaults are fine).
+
+       git config --global --edit
 
 1. Edit the configuration file to use Git for tracking changes and to avoid daily commits.
 
@@ -72,6 +76,10 @@ The first goal is to get the server to a state where it won't be compromised, be
        iptables -P INPUT DROP
 
 1. Test that incoming SSH connections have not been prevented by opening a new connection in another window.
+
+1. Install `iptables-persistent` to save iptables rules automatically. During installation it will automatically save the current rules (although any future saves need to be manually triggered).
+
+       apt-get install iptables-persistent
 
 1. *(Optional)* If you installed a safety net earlier, make sure you remove it again before it triggers.
 
