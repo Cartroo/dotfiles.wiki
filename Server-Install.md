@@ -10,11 +10,11 @@ Step by step operation to take a VPS or dedicated host from a clean install of U
 
 ## Essential Installation Steps
 
-These steps must be executed prior to any other data installs. Note that commands to be run as root unless otherwise specified.
+These steps must be executed prior to any other data installs.
 
 ### 1. Security Setup
 
-The first goal is to get the server to a state where it won't be compromised, before putting any data on it.
+The first goal is to get the server to a state where it won't be compromised, before putting any data on it. Note that commands to be run in a root shell.
 
 #### 1a. Change root password
 
@@ -95,3 +95,41 @@ The first goal is to get the server to a state where it won't be compromised, be
 1. Create user `andy`.
 
        adduser Andy
+
+#### 1e. Set up unattended upgrades
+
+1. Ensure that the package is installed.
+
+       apt install unattended-upgrades
+
+1. Edit the configuration file.
+
+       vim /etc/apt/apt.conf.d/50unattended-upgrades
+
+1. Uncomment and/or edit the following lines:
+
+       Unattended-Upgrade::Allowed-Origins {
+               …
+               "${distro_id}:${distro_codename}-updates";
+               …
+       };
+       Unattended-Upgrade::Mail "andy@andy-pearce.com";
+       Unattended-Upgrade::MailOnlyOnError "true";
+       Unattended-Upgrade::Remove-Unused-Dependencies "true";
+       Unattended-Upgrade::Automatic-Reboot "true";
+       Unattended-Upgrade::Automatic-Reboot-Time "04:00";
+
+1. Set up the auto upgrade intervals.
+
+       vim /etc/apt/apt.conf.d/20auto-upgrades
+
+1. Copy in the following and save the file:
+
+       APT::Periodic::Update-Package-Lists "1";
+       APT::Periodic::Download-Upgradeable-Packages "1";
+       APT::Periodic::AutocleanInterval "7";
+       APT::Periodic::Unattended-Upgrade "1";
+
+1. Test that the auto upgrade is correctly configured.
+
+       unattended-upgrades --dry-run --debug
