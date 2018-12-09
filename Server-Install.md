@@ -10,7 +10,7 @@ Step by step operation to take a VPS or dedicated host from a clean install of U
 
 ## Installation Steps
 
-Note that command blocks are prefixed with the username as which they should be run in brackets.
+Note that commands to be run as root unless otherwise specified.
 
 ### 1. Security Setup
 
@@ -20,11 +20,11 @@ The first goal is to get the server to a state where it won't be compromised, be
 
 1. Generate a random strong password.
 
-1. Enter a secure note in [LastPass](https://lastpass.com) with title **root@<ip>** and store the new password there.
+1. Enter a secure note in [LastPass](https://lastpass.com) with title `root@X.X.X.X` (using the IP address of the new server for now) and store the new password there.
 
 1. Set the password of the root user.
 
-    (root) passwd
+       passwd
 
 #### 1b. Set up etckeeper
 
