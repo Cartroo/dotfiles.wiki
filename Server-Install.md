@@ -156,6 +156,23 @@ Note: this will take affect on next login.
 
 Note: this will take effect on next reboot.
 
+#### 1h. Setup NTP
+
+1. Ensure that NTP server is installed.
+
+       apt install ntp
+
+1. Edit the NTP configuration file.
+
+       vim /etc/ntp.conf
+
+1. Comment out the Ubuntu pool lines and replace with the UK ones:
+
+       pool 0.uk.pool.ntp.org iburst dynamic
+       pool 1.uk.pool.ntp.org iburst dynamic
+       pool 2.uk.pool.ntp.org iburst dynamic
+       pool 3.uk.pool.ntp.org iburst dynamic
+
 ### 2. User Setup
 
 Now it is time to get the non-root user set up correctly. Close the current connection as 
