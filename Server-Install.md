@@ -214,3 +214,9 @@ Now it is time to get the non-root user set up correctly. Close the current conn
 
        mkdir /home/andy/backups
        rsync -azv -e ssh andy@backupsy.andy-pearce.com:/home/andy/hosts/andy-pearce.com /home/andy/backups
+
+### 3. Set up website
+
+1. Install nginx
+
+       sudo apt install nginx
