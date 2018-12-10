@@ -8,9 +8,9 @@ Step by step operation to take a VPS or dedicated host from a clean install of U
   * It was written based on commissioning an Ubuntu 16.04.3 LTS server, but most or all of it should apply equally to other releases.
 * It assumes that a synchronised copy of the previous server contents are available at `backupsy.andy-pearce.com`.
 
-## Essential Installation Steps
+## System Hardening and Setup
 
-These steps must be executed prior to any other data installs.
+These steps must be executed prior to any other operations, to ensure the system is somewhat secure.
 
 ### 1. Security Setup
 
@@ -138,9 +138,22 @@ The first goal is to get the server to a state where it won't be compromised, be
 
        /var/log/unattended-upgrades/unattended-upgrades.log
 
-#### 1f. Add user to sudoers
+#### 1f. Add user to sudo
 
-TBD
+1. Add user `andy` to `sudo` group:
+
+       usermod -aG sudo Andy
+
+Note: this will take affect on next login.
+
+#### 1g. Harden security
+
+1. Add the following lines to `/etc/fstab` to prevent execution of scripts from world-writable locations:
+
+       none /tmp tmpfs noexec,nosuid,nodev 0 0
+       none /run/shm tmpfs rw,noexec,nosuid,nodev 0 0
+
+Note: this will take effect on next reboot.
 
 ### 2. User Setup
 
