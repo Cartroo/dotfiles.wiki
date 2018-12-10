@@ -207,3 +207,10 @@ Now it is time to get the non-root user set up correctly. Close the current conn
 
        source .bashrc
        dotgit status
+
+#### 2b. Copy in latest backup
+
+1. Clone the latest backup from backups.
+
+       mkdir /home/andy/backups
+       rsync -azv -e ssh andy@backupsy.andy-pearce.com:/home/andy/hosts/andy-pearce.com /home/andy/backups
