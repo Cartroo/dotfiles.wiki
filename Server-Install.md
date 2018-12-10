@@ -74,6 +74,7 @@ The first goal is to get the server to a state where it won't be compromised, be
        iptables -A INPUT -p tcp --dport 80 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
        iptables -A INPUT -p tcp --dport 443 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
        iptables -A INPUT -p icmp -m icmp --icmp-type 8 -m state --state NEW,RELATED,ESTABLISHED -j ACCEPT
+       iptables -A INPUT -p udp --destination-port 123 -j ACCEPT
        iptables -P INPUT DROP
 
 1. Test that incoming SSH connections have not been prevented by opening a new connection in another window.
@@ -172,6 +173,15 @@ Note: this will take effect on next reboot.
        pool 1.uk.pool.ntp.org iburst dynamic
        pool 2.uk.pool.ntp.org iburst dynamic
        pool 3.uk.pool.ntp.org iburst dynamic
+
+1. Restart the service and then check its status.
+
+       service ntp restart
+       service ntp status
+
+1. Confirm that some peers have been contacted.
+
+       ntpq -p
 
 ### 2. User Setup
 
