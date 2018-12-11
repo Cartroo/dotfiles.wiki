@@ -217,6 +217,16 @@ Now it is time to get the non-root user set up correctly. Close the current conn
 
 ### 3. Set up website
 
-1. Install nginx
+1. Install nginx.
 
        sudo apt install nginx
+
+1. Copy web root and shared content into place from backup.
+
+       cp -r /home/andy/backups/andy-pearce.com/home/andy/www /home/Andy
+       cp -r /home/andy/backups/andy-pearce.com/home/andy/shared /home/Andy
+
+1. Copy the nginx configuration file into place.
+
+       sudo cp /home/andy/backups/andy-pearce.com/etc/nginx/conf.d/andy-pearce.com.conf /etc/nginx/conf.d/
+
