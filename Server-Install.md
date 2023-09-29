@@ -96,7 +96,7 @@ The first goal is to get the server to a state where it won't be compromised, be
 
 1. Create user `andy`.
 
-       adduser Andy
+       adduser andy
 
 #### 1e. Set up unattended upgrades
 
@@ -144,7 +144,7 @@ The first goal is to get the server to a state where it won't be compromised, be
 
 1. Add user `andy` to `sudo` group:
 
-       usermod -aG sudo Andy
+       usermod -aG sudo andy
 
 Note: this will take affect on next login.
 
