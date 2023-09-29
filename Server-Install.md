@@ -185,7 +185,7 @@ Note: this will take effect on next reboot.
 
 ### 2. User Setup
 
-Now it is time to get the non-root user set up correctly. Close the current connection as 
+Now it is time to get the non-root user set up correctly. Close the current connection as `root` and reconnect as `andy`.
 
 #### 2a. Clone in dot files
 
