@@ -116,7 +116,7 @@ The first goal is to get the server to a state where it won't be compromised, be
                …
        };
        Unattended-Upgrade::Mail "andy@andy-pearce.com";
-       Unattended-Upgrade::MailOnlyOnError "true";
+       Unattended-Upgrade::MailReport "only-on-error";
        Unattended-Upgrade::Remove-Unused-Dependencies "true";
        Unattended-Upgrade::Automatic-Reboot "true";
        Unattended-Upgrade::Automatic-Reboot-Time "04:00";
